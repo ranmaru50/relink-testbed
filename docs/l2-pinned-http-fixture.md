@@ -7,7 +7,8 @@ public or shared deployment, and never change a machine's system clock.
 ## Native, on an isolated Linux test host
 
 Use the `relink-resolver` checkout to test (`26b05a9162f72f99c585b4e67050098d4ba3bf5e`
-for the baseline), PHP 8.5 with PDO SQLite and sodium, and `libfaketime`.
+for the baseline, the [merge of Resolver PR #31 into main](https://github.com/ranmaru50/relink-resolver/pull/31)),
+PHP 8.5 with PDO SQLite and sodium, and `libfaketime`.
 Run these commands from the Testbed repository. Set `RESOLVER` to the absolute
 path to the Resolver checkout and `FAKETIME_SO` to the absolute path to
 `libfaketime.so.1` for the installed architecture. Use an unused loopback port.
@@ -47,6 +48,9 @@ RELINK_L2_FIXTURE_MODE=pinned-t RELINK_L2_CACHE_BOUND=600 \
 The seeder refuses an existing database path. It creates an ACTIVE Anchor
 with S7 and Records 0–4, SUSPENDED and RETIRED registry entries, and an independent
 ACTIVE Anchor with Record 0 and Record 2 but no Record 1. Unknown UUIDs stay unseeded.
+For this pinned Reference Resolver fixture, the expected gap response is HTTP 500
+without authority material. This is not a generic L2 status restriction: §6.1 also
+allows 503 for internal failure, but a bare 503 cannot prove gap detection.
 Use the same process-local clock, fresh fixture DB, and cache settings for a dedicated
 Apache/PHP instance. Prevent fixed-clock interference with server timeouts
 (for example, disable keep-alive in a standalone Apache test configuration).

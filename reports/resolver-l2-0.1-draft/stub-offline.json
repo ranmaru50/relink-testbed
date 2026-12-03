@@ -2,7 +2,7 @@
   "catalogVersion": "0.1-draft",
   "profile": "stub-offline",
   "resolverCommit": "not-applicable",
-  "generatedAt": "2026-12-03T04:20:09.855Z",
+  "generatedAt": "2026-12-03T04:40:18.779Z",
   "results": [
     {
       "catalogVersion": "0.1-draft",
@@ -2153,7 +2153,8 @@
           "chain-signatures-and-embedded-transfer-verified": true,
           "suspended-404": true,
           "retired-410": true,
-          "gap-chain-not-served-internal-failure": true
+          "no-suspended-retired-authority-material": true,
+          "pinned-gap-500-without-authority-material": true
         },
         "fixture": {
           "mode": "pinned-t",
@@ -2247,7 +2248,7 @@
             "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Thu, 03 Dec 2026 04:20:09 GMT",
+            "date": "Thu, 03 Dec 2026 04:40:18 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2259,7 +2260,7 @@
             "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Thu, 03 Dec 2026 04:20:09 GMT",
+            "date": "Thu, 03 Dec 2026 04:40:18 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2271,7 +2272,7 @@
             "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Thu, 03 Dec 2026 04:20:09 GMT",
+            "date": "Thu, 03 Dec 2026 04:40:18 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2307,7 +2308,7 @@
         "issuerProfile": "baseline",
         "deploymentBound": 2800,
         "evaluationTime": 1769998400,
-        "responseDate": "Thu, 03 Dec 2026 04:20:09 GMT",
+        "responseDate": "Thu, 03 Dec 2026 04:40:18 GMT",
         "errorResponses": [
           {
             "status": 400,

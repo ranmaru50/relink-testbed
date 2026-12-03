@@ -241,7 +241,7 @@ export interface WireEnvelope {
 }
 
 /**
- * Parse a `{ payload, signature }` wire object. Outer envelope whitespace is tolerated;
+ * Parse a `{ payload, signature }` wire object. JSON whitespace both inside and outside the unsigned envelope is tolerated;
  * the payload member must already be the JCS serialization, and duplicate members
  * anywhere in the raw text fail the parse.
  */

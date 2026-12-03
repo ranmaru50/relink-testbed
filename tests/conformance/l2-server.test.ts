@@ -7,7 +7,7 @@
 import { once } from "node:events";
 import { describe, expect, it } from "vitest";
 import { FetchHttpClient } from "../../src/conformance/httpClient.js";
-import { runL2Case, defaultStubEntries } from "../../src/conformance/l2/runner.js";
+import { runL2Case, defaultStubEntries, SRV_GAP_UUID, SRV_RETIRED_UUID, SRV_SUSPENDED_UUID } from "../../src/conformance/l2/runner.js";
 import { ANCHOR_ID, chainWires, FIXED_T, duplicateFirstPayloadMemberWire as duplicateMember, wire } from "../../src/conformance/l2/scenarios.js";
 import { startStubResolverServer } from "../../src/conformance/l2/stubResolverServer.js";
 import { runL2Suite } from "../../src/conformance/l2/run.js";
@@ -24,6 +24,31 @@ async function runWithStub(caseId: string, options: { includeReferrerPolicy?: bo
   try {
     return await runL2Case(caseId, { client: new FetchHttpClient({ strictUtf8: true }), baseUrl: stub.baseUrl, requestLog: stub.log });
   } finally {
+    await stub.close();
+  }
+}
+
+/** Serve one controlled fixture response over loopback, and use the clean stub for the rest. */
+async function runWithResponse(caseId: string, path: string, status: number, body: string): Promise<CaseOutcome> {
+  const { createServer } = await import("node:http");
+  const stub = await startStubResolverServer({ entries: defaultStubEntries(), fixedT: FIXED_T });
+  const server = createServer((_req, res) => {
+    res.writeHead(status, { "Content-Type": "application/json" });
+    res.end(body);
+  });
+  try {
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const address = server.address();
+    if (address === null || typeof address === "string") throw new Error("no HTTP listen port");
+    const baseUrl = "http://127.0.0.1:" + String(address.port);
+    const client = new FetchHttpClient({ strictUtf8: true });
+    return await runL2Case(caseId, {
+      baseUrl,
+      client: { request: req => client.request(req.url === baseUrl + path ? req : { ...req, url: req.url.replace(baseUrl, stub.baseUrl) }) }
+    });
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()));
     await stub.close();
   }
 }
@@ -80,28 +105,40 @@ describe("L2 server conformance (L2-SRV)", () => {
     ["string instead of Record object", JSON.stringify(wire("Record0")), "FAIL"],
     ["whitespace outside signed payload", wire("Record0").replace('{"payload":', '{ "payload" : '), "PASS"]
   ])("L2-SRV-002 observes %s in the original HTTP body", async (_label, first, result) => {
-    const { createServer } = await import("node:http");
-    const activePath = "/relink/" + ANCHOR_ID + "/authority";
-    const stub = await startStubResolverServer({ entries: defaultStubEntries(), fixedT: FIXED_T });
-    const server = createServer((_req, res) => {
-      res.writeHead(200, { "Content-Type": "application/json" });
-      res.end('{ "records" : [ ' + [first, ...chainWires("chain0to4").slice(1)].join(", ") + " ] }");
-    });
-    try {
-      server.listen(0, "127.0.0.1");
-      await once(server, "listening");
-      const address = server.address();
-      if (address === null || typeof address === "string") throw new Error("no HTTP listen port");
-      const baseUrl = "http://127.0.0.1:" + String(address.port);
-      const client = new FetchHttpClient({ strictUtf8: true });
-      const outcome = await runL2Case("L2-SRV-002", {
-        baseUrl, client: { request: req => client.request(req.url.endsWith(activePath) ? req : { ...req, url: req.url.replace(baseUrl, stub.baseUrl) }) }
-      });
-      expect(outcome.result, outcome.detail).toBe(result);
-    } finally {
-      await new Promise<void>(resolve => server.close(() => resolve()));
-      await stub.close();
+    const path = "/relink/" + ANCHOR_ID + "/authority";
+    const body = '{ "records" : [ ' + [first, ...chainWires("chain0to4").slice(1)].join(", ") + " ] }";
+    const outcome = await runWithResponse("L2-SRV-002", path, 200, body);
+    expect(outcome.result, outcome.detail).toBe(result);
+  });
+
+  it("L2-SRV-001 rejects a 410 diagnostic that includes a statement", async () => {
+    const path = "/relink/" + SRV_RETIRED_UUID + "?l=2";
+    const outcome = await runWithResponse("L2-SRV-001", path, 410, '{"error":"gone","statement":' + wire("S7") + "}");
+    expect(outcome.result).toBe("FAIL");
+    expect(outcome.observation.checks).toMatchObject({ "retired-410": true, "no-suspended-retired-served": false });
+  });
+
+  it.each([[SRV_SUSPENDED_UUID, 404], [SRV_RETIRED_UUID, 410]] as const)(
+    "L2-SRV-002 rejects returned authority Records for non-active Anchor %s (HTTP %i)", async (uuid, status) => {
+      const path = "/relink/" + uuid + "/authority";
+      const body = '{"records":[' + chainWires("chain0to4").join(",") + "]}";
+      const outcome = await runWithResponse("L2-SRV-002", path, status, body);
+      expect(outcome.result).toBe("FAIL");
+      expect(outcome.observation.checks).toMatchObject({ "no-suspended-retired-authority-material": false });
     }
+  );
+
+  it("L2-SRV-002 permits a diagnostic without authority material", async () => {
+    const path = "/relink/" + SRV_RETIRED_UUID + "/authority";
+    const outcome = await runWithResponse("L2-SRV-002", path, 410, '{"error":"gone","records":[]}');
+    expect(outcome.result, outcome.detail).toBe("PASS");
+  });
+
+  it("L2-SRV-002 does not treat a generic 503 as evidence of gap detection", async () => {
+    const path = "/relink/" + SRV_GAP_UUID + "/authority";
+    const outcome = await runWithResponse("L2-SRV-002", path, 503, '{"error":"unavailable"}');
+    expect(outcome.result).toBe("FAIL");
+    expect(outcome.observation.checks).toMatchObject({ "pinned-gap-500-without-authority-material": false });
   });
 
   it("L2-SRV-001 still fails observed checks when other evidence is missing", async () => {

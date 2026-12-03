@@ -179,7 +179,7 @@ function topLevelKeyOrder(vectorId: string): string[] {
 // does not fix the response to 400. The reference implementation uses 501.
 function rejectsUnsupportedLevel(response: HttpResponseSnapshot): boolean {
   return (response.status === 400 || response.status === 501) && response.headers["location"] === undefined
-    && !hasSignedWire(response) && !/"records"\s*:/.test(response.body);
+    && !containsL2Material(response.body);
 }
 
 const SRV_ACTIVE_UUID = ANCHOR_ID;
@@ -234,8 +234,33 @@ function matchesPinnedWire(envelope: ReturnType<typeof parseWireEnvelope>, id: s
     && verifyEd25519(vector.signerPublicKey, envelope.signature, envelope.payloadWireText);
 }
 
-function hasSignedWire(response: HttpResponseSnapshot): boolean {
-  try { parseWireEnvelope(response.body); return true; } catch { return false; }
+const serverFixtureVectors = ["S7", ...(CHAIN_PRESETS["chain0to4"] ?? [])].map(l2Vector);
+
+/** Status alone does not prove that signed material was withheld. Ordinary error bodies are allowed. */
+function containsL2Material(body: string): boolean {
+  const pending: unknown[] = [body];
+  while (pending.length !== 0) {
+    const value = pending.pop();
+    if (typeof value === "string") {
+      // Search for known fixture bytes even in plain text or an invalid JSON response.
+      if (serverFixtureVectors.some(vector => value.includes(vector.signature) || value.includes(vector.canonical))) return true;
+      const text = value.trimStart();
+      if (text.startsWith("{") || text.startsWith("[") || text.startsWith('"')) {
+        try { pending.push(JSON.parse(text) as unknown); } catch { /* diagnostics need not be JSON */ }
+      }
+    } else if (value !== null && typeof value === "object") {
+      const fields = value as Record<string, unknown>;
+      // Identify a payload even if its envelope or signature is broken or missing.
+      if (fields.l2Version === "0.1" && typeof fields.anchorId === "string" && typeof fields.epochId === "string"
+        && ((fields.statementType === "resolution" && typeof fields.generation === "number" && typeof fields.descriptionLocation === "string")
+          || (fields.statementType === "authority" && typeof fields.recordGeneration === "number" && Array.isArray(fields.keys))
+          || (fields.statementType === "transfer" && typeof fields.recordGeneration === "number" && typeof fields.incomingKeyId === "string"))) {
+        return true;
+      }
+      for (const field of Object.values(fields)) pending.push(field);
+    }
+  }
+  return false;
 }
 
 function pinnedStatement(response: HttpResponseSnapshot): boolean {
@@ -1136,7 +1161,7 @@ const handlers: Record<string, Handler> = {
       "unknown-404": unknown.status === 404 && suspended.body === unknown.body,
       "malformed-400": malformed.status === 400,
       "method-405": method.status === 405 && method.headers["allow"] === "GET",
-      "no-suspended-retired-served": !hasSignedWire(suspended) && !hasSignedWire(retired),
+      "no-suspended-retired-served": !containsL2Material(suspended.body) && !containsL2Material(retired.body),
       ...(lookup === undefined ? {} : { "method-rejected-before-lookup": !lookup })
     }), lookup === undefined ? ["method rejected before registration lookup"] : []);
   },
@@ -1173,7 +1198,10 @@ const handlers: Record<string, Handler> = {
       "chain-signatures-and-embedded-transfer-verified": chainVerified,
       "suspended-404": suspended.status === 404,
       "retired-410": retired.status === 410,
-      "gap-chain-not-served-internal-failure": gap.status === 500 && !/"records"\s*:/.test(gap.body)
+      "no-suspended-retired-authority-material": !containsL2Material(suspended.body) && !containsL2Material(retired.body),
+      // The pinned Reference Resolver fixture maps a seeded gap to 500; a generic 503
+      // alone cannot distinguish a detected gap from a deployment outage.
+      "pinned-gap-500-without-authority-material": gap.status === 500 && !containsL2Material(gap.body)
     });
   },
 
