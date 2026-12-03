@@ -136,9 +136,13 @@ pnpm tsx src/conformance/l2/run.ts
 
 It writes `reports/resolver-l2-0.1-draft/<profile>.json`. With no deployment URL configured, the runner uses the
 offline stub Resolver server (`node:http`, ephemeral port, explicit fixture registry, closed cleanly) for the
-L2-SRV cases. To point the L2-SRV handlers at a real deployment, set `RELINK_NATIVE_URL` (profile `native`) or
-`RELINK_CONTAINER_URL` (profile `container`) in the environment; the same runner and the same 91 handlers then
-drive the real base URL, exactly as the L1 runner does through `src/conformance/profiles.ts`.
+L2-SRV cases. To point the L2-SRV handlers at a real deployment, set exactly one of `RELINK_NATIVE_URL` (profile `native`) or
+`RELINK_CONTAINER_URL` (profile `container`), plus `RELINK_RESOLVER_COMMIT` (the full tested SHA).
+Use an isolated fixture deployment at the pinned evaluation time, not a public production database.
+Only the eight L2-SERVER cases contact that deployment. The other 83 rows are explicitly labeled
+`testbed-in-process` and are not deployment verdicts. The cache case reports the actual baseline HTTP
+responses and lists the immediate-freshness issuer profile and explicit 503 fault as not tested there.
+The CLI exits nonzero when a recorded case fails.
 
 `pnpm test` runs the L2 vitest suites under `tests/conformance/`: fixtures self-consistency, L2-VER, L2-AUT,
 L2-PRO, L2-SRV, and the coverage test, which asserts that every one of the 91 catalog case ids is covered by a

@@ -74,7 +74,8 @@ export async function startStubResolverServer(options: StubServerOptions): Promi
 
     const respond = (status: number, body: string, headers: Record<string, string>, lookupPerformed: boolean) => {
       log.push({ method: req.method ?? "GET", path: url.pathname, query, uuid: validUuid ? uuid : null, endpoint, lookupPerformed, status });
-      res.writeHead(status, { "Content-Type": "application/json", ...headers });
+      const cache = [400, 404, 405, 500, 501, 503].includes(status) ? { "Cache-Control": "no-store" } : {};
+      res.writeHead(status, { "Content-Type": "application/json", ...cache, ...headers });
       res.end(body);
     };
 
@@ -143,10 +144,13 @@ export async function startStubResolverServer(options: StubServerOptions): Promi
         respond(410, '{"error":"gone"}', headers(referrer), true);
         return;
       }
-      if (entry.lifecycle !== "ACTIVE" || generations.length === 0 || !contiguous) {
-        // The material surface serves the contiguous ascending chain 0..G only; a chain
-        // with a gap is not served as authority material.
+      if (entry.lifecycle !== "ACTIVE") {
         respond(404, '{"error":"not found"}', headers(referrer), true);
+        return;
+      }
+      if (generations.length === 0 || !contiguous) {
+        // A gap in the known active anchor's own storage is internal failure (§6.1, §6.3).
+        respond(500, '{"error":"internal"}', headers(referrer), true);
         return;
       }
       const lastWire = entry.records[entry.records.length - 1];

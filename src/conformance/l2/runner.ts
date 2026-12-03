@@ -72,7 +72,7 @@ import {
 } from "./scenarios.js";
 import { ALL_VERIFIER_VERDICTS, matchVerdict, type CaseOutcome, type VerifierVerdict } from "./result.js";
 import type { ConformanceHttpClient, HttpRequest, HttpResponseSnapshot } from "../types.js";
-import { startStubResolverServer, type StubAnchorEntry, wirePayloadObject } from "./stubResolverServer.js";
+import { type StubAnchorEntry, wirePayloadObject } from "./stubResolverServer.js";
 
 export interface L2RunContext {
   client: ConformanceHttpClient;
@@ -171,6 +171,12 @@ function topLevelKeyOrder(vectorId: string): string[] {
     index += 1;
   }
   return order;
+}
+
+// §6.5 requires unsupported levels to reject without resolution or downgrade; it
+// does not fix the response to 400. The reference implementation uses 501.
+function rejectsUnsupportedLevel(response: HttpResponseSnapshot): boolean {
+  return (response.status === 400 || response.status === 501) && response.headers["location"] === undefined;
 }
 
 const SRV_ACTIVE_UUID = ANCHOR_ID;
@@ -1093,6 +1099,9 @@ const handlers: Record<string, Handler> = {
 
   "L2-SRV-002": async context => {
     const material = await request(context, `/relink/${SRV_ACTIVE_UUID}/authority`);
+    if (material.status !== 200) {
+      return evalOutcome({ status: material.status }, { "material-200-records-array": false });
+    }
     const body = JSON.parse(material.body) as { records: { payload: { [key: string]: JsonValue }; signature: string }[] };
     const generations = body.records.map(record => record.payload["recordGeneration"]);
     const presetNames = CHAIN_PRESETS["chain0to4"] ?? [];
@@ -1104,13 +1113,13 @@ const handlers: Record<string, Handler> = {
     const suspended = await request(context, `/relink/${SRV_SUSPENDED_UUID}/authority`);
     const retired = await request(context, `/relink/${SRV_RETIRED_UUID}/authority`);
     const gap = await request(context, `/relink/${SRV_GAP_UUID}/authority`);
-    return evalOutcome({ generations, recordCount: body.records.length }, {
+    return evalOutcome({ generations, recordCount: body.records.length, gapStatus: gap.status }, {
       "material-200-records-array": material.status === 200 && Array.isArray(body.records),
       "records-0-to-G-verbatim-ascending": generations.join(",") === "0,1,2,3,4" && verbatim,
       "body-framing-unsigned": Object.keys(body).join(",") === "records",
       "suspended-404": suspended.status === 404,
       "retired-410": retired.status === 410,
-      "gap-chain-not-served-404": gap.status === 404
+      "gap-chain-not-served-internal-failure": [500, 503].includes(gap.status) && !/"records"\s*:/.test(gap.body)
     });
   },
 
@@ -1125,7 +1134,7 @@ const handlers: Record<string, Handler> = {
       "put-material-405-with-allow": putMaterial.status === 405 && putMaterial.headers["allow"] === "GET",
       "post-statement-405": postStatement.status === 405 && postStatement.headers["allow"] === "GET",
       "anonymous-get-works": anonymous.status === 200,
-      "binding-unchanged-after-mutation-attempts": unchanged.status === 200 && unchanged.body === wire("S7")
+      "statement-unchanged-after-unsupported-methods": unchanged.status === 200 && unchanged.body === wire("S7")
     });
   },
 
@@ -1138,8 +1147,8 @@ const handlers: Record<string, Handler> = {
     const clientPayload = await request(context, `/relink/${SRV_ACTIVE_UUID}/authority`, { method: "POST", body: wire("Record4") });
     return evalOutcome({ pStatement, l1, l3 }, {
       "p-with-l2-400-before-lookup": pStatement.status === 400,
-      "l1-not-treated-as-l2": l1.status === 400,
-      "l3-fail-closed-400": l3.status === 400,
+      "unsupported-l1-fails-closed": rejectsUnsupportedLevel(l1),
+      "unsupported-l3-fails-closed": rejectsUnsupportedLevel(l3),
       "l2-defined-semantics-200": l2.status === 200,
       "material-rejects-p-400": pMaterial.status === 400,
       "no-client-submitted-signing-targets": clientPayload.status === 405
@@ -1154,20 +1163,35 @@ const handlers: Record<string, Handler> = {
     const cache = statement.headers["cache-control"] ?? "";
     const maxAge = Number(cache.replace(/^.*max-age=(\d+).*$/, "$1"));
     const remaining = (payloadOf("S7")["expiresAt"] as number) - FIXED_T;
-    const immediate = await startStubResolverServer({ entries: defaultStubEntries(), fixedT: FIXED_T, immediateFreshness: true });
-    const material = await request({ client: context.client, baseUrl: immediate.baseUrl }, `/relink/${SRV_ACTIVE_UUID}/authority`);
-    const cacheOnErrors: boolean[] = [];
-    for (const path of [`/relink/${SRV_SUSPENDED_UUID}?l=2`, `/relink/${SRV_RETIRED_UUID}?l=2`, `/relink/${SRV_INTERNAL_UUID}?l=2`, `/relink/${SRV_UNAVAILABLE_UUID}?l=2`]) {
-      cacheOnErrors.push((await request({ client: context.client, baseUrl: immediate.baseUrl }, path)).headers["cache-control"] === undefined);
-    }
-    await immediate.close();
+    const baselineErrors = [
+      await request(context, "/relink/not-a-uuid?l=2"),
+      await request(context, `/relink/${SRV_SUSPENDED_UUID}?l=2`),
+      await request(context, `/relink/${SRV_ACTIVE_UUID}?l=2`, { method: "PUT" }),
+      await request(context, `/relink/${SRV_GAP_UUID}/authority`),
+      await request(context, `/relink/${SRV_ACTIVE_UUID}?l=3`)
+    ];
     const cachedThenRevoked = statementOutcome("REVOKED", statementS8(), chainWires("basePlus4A4R"));
-    return evalOutcome({ cache, remaining, immediateCache: material.headers["cache-control"], cachedThenRevoked }, {
-      "cache-bounded-by-remaining-validity": cache.startsWith("public, max-age=") && maxAge <= remaining,
-      "immediate-freshness-profile-recorded": material.headers["cache-control"] === "no-store",
-      "error-responses-do-not-enable-positive-reuse": cacheOnErrors.every(ok => ok),
+    const observed = {
+      cache, remaining,
+      errorResponses: baselineErrors.map(response => ({ status: response.status, cacheControl: response.headers["cache-control"] ?? null })),
+      verifierFixture: { source: "testbed-in-process", result: cachedThenRevoked.result },
+      untestedHere: ["immediate-freshness issuer profile", "explicit infrastructure 503 fault"]
+    };
+    const baseline = evalOutcome(observed, {
+      "cache-bounded-by-remaining-validity": statement.status === 200 && /^public, max-age=\d+$/.test(cache) && maxAge <= remaining,
+      "error-statuses-observed": baselineErrors[0]?.status === 400 && baselineErrors[1]?.status === 404
+        && baselineErrors[2]?.status === 405 && [500, 503].includes(baselineErrors[3]?.status ?? 0)
+        && [400, 501].includes(baselineErrors[4]?.status ?? 0),
       "cache-reusability-is-not-revocation-detection": cachedThenRevoked.result === "PASS"
     });
+    if (baseline.result !== "PASS" || baselineErrors.every(response => response.headers["cache-control"] === "no-store")) {
+      return baseline;
+    }
+    return {
+      ...baseline,
+      result: "PASS-WITH-DEVIATION",
+      detail: "SHOULD deviation: one or more measured error responses omitted Cache-Control: no-store"
+    };
   },
 
   "L2-SRV-006": async context => {
@@ -1194,11 +1218,11 @@ const handlers: Record<string, Handler> = {
     const core = await request(context, `/relink/${SRV_ACTIVE_UUID}`);
     const cookieHeader = statement.headers["set-cookie"];
     const coreCookie = core.headers["set-cookie"];
-    return evalOutcome({ statementStatus: statement.status, pRejectedStatus: pRejected.status }, {
-      "anchor-uuids-are-the-loggable-metadata": statement.status === 200 && statement.body === wire("S7"),
+    return evalOutcome({ statementStatus: statement.status, pRejectedStatus: pRejected.status, untestedHere: ["deployment log retention and minimization"] }, {
+      "statement-lookup-by-anchor-uuid": statement.status === 200 && statement.body === wire("S7"),
       "no-cookies-credentials-required": cookieHeader === undefined && coreCookie === undefined,
       "p-not-expanded-beyond-core": pRejected.status === 400,
-      "l-values-never-expanded-into-other-levels": (await request(context, `/relink/${SRV_ACTIVE_UUID}?l=1`)).status === 400
+      "l-values-never-expanded-into-other-levels": rejectsUnsupportedLevel(await request(context, `/relink/${SRV_ACTIVE_UUID}?l=1`))
     });
   },
 
@@ -1209,13 +1233,13 @@ const handlers: Record<string, Handler> = {
     const admin = await request(context, `/relink/__admin/devices`);
     const material = await request(context, `/relink/${SRV_ACTIVE_UUID}/authority`);
     const materialBody = JSON.parse(material.body) as Record<string, unknown>;
-    return evalOutcome({ adminStatus: admin.status }, {
-      "no-ar-xml-fetch-parse-validate": statement.body === wire("S7"),
-      "no-management-ui-device-capability-endpoints": admin.status >= 400,
+    return evalOutcome({ deviceAdminPathStatus: admin.status, untestedHere: ["outbound-call trace", "administrative authentication policy"] }, {
+      "returns-the-signed-statement-unchanged": statement.body === wire("S7"),
+      "no-success-on-probed-device-admin-path": admin.status >= 400,
       "no-public-mutations": mutation.status === 405,
       "additive-optional-surface": core.status === 303 && Object.keys(materialBody).join(",") === "records",
-      "core-conformance-valid-without-l2": core.headers["location"] === payloadOf("S7")["descriptionLocation"],
-      "admin-auth-required-not-public": admin.status >= 400 && statement.status === 200
+      "core-location-unchanged": core.headers["location"] === payloadOf("S7")["descriptionLocation"],
+      "anonymous-statement-available": statement.status === 200
     });
   }
 };

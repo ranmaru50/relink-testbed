@@ -122,7 +122,7 @@ Verifier は §15.2 の phase 1〜11 を実装しています: wire の canonica
 pnpm tsx src/conformance/l2/run.ts
 ```
 
-`reports/resolver-l2-0.1-draft/<profile>.json` に書き出します。deployment URL が設定されていない場合、runner は offline の stub Resolver サーバー（`node:http`、ephemeral port、明示的な fixture registry、クリーンに close）を L2-SRV case に使います。L2-SRV handler を実 deployment へ向けるには、環境変数 `RELINK_NATIVE_URL`（profile `native`）または `RELINK_CONTAINER_URL`（profile `container`）を設定します。同じ runner と同じ 91 の handler が real base URL を駆動します。これは L1 runner が `src/conformance/profiles.ts` を通じて行うのと同じ仕組みです。
+`reports/resolver-l2-0.1-draft/<profile>.json` に書き出します。deployment URL が設定されていない場合、runner は offline の stub Resolver サーバー（`node:http`、ephemeral port、明示的な fixture registry、クリーンに close）を L2-SRV case に使います。L2-SRV handler を実 deployment へ向けるには、環境変数 `RELINK_NATIVE_URL`（profile `native`）と `RELINK_CONTAINER_URL`（profile `container`）のどちらか一方、および `RELINK_RESOLVER_COMMIT`（検証対象の完全なSHA）を設定します。公開の稼働DBではなく、固定評価時刻を使う隔離fixture環境を用意します。実環境に送信するのは L2-SERVER の8件のみで、残る83件は `testbed-in-process` と表示され、実環境の判定に含まれません。キャッシュのケースは実測した通常応答を記録し、即時鮮度を要求する発行者プロファイルと503障害の注入は未検証として明記します。ケースがFAILならCLIは非ゼロで終了します。
 
 `pnpm test` は `tests/conformance/` 配下の L2 vitest スイートを実行します: fixtures 自己整合性、L2-VER、L2-AUT、L2-PRO、L2-SRV、そして coverage test（91 の catalog case id すべてが id を名前に含む test title でカバーされ、coverage map に unknown id がないことを検証）。Coverage map は `tests/conformance/l2-coverage.ts` です。
 

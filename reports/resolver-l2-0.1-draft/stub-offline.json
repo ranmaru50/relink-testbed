@@ -1,13 +1,13 @@
 {
   "catalogVersion": "0.1-draft",
   "profile": "stub-offline",
-  "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
-  "generatedAt": "2026-11-17T06:55:29.774Z",
+  "resolverCommit": "not-applicable",
+  "generatedAt": "2026-12-03T03:29:12.067Z",
   "results": [
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-001",
       "strength": "MUST",
@@ -21,8 +21,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-002",
       "strength": "MUST",
@@ -58,8 +58,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-003",
       "strength": "MUST",
@@ -125,8 +125,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-004",
       "strength": "MUST",
@@ -140,8 +140,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-005",
       "strength": "MUST",
@@ -155,8 +155,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-006",
       "strength": "MUST",
@@ -170,8 +170,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-007",
       "strength": "MUST",
@@ -185,8 +185,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-008",
       "strength": "MUST",
@@ -200,8 +200,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-009",
       "strength": "MUST",
@@ -217,8 +217,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-010",
       "strength": "MUST",
@@ -242,8 +242,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-011",
       "strength": "MUST",
@@ -269,8 +269,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-012",
       "strength": "MUST",
@@ -287,8 +287,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-013",
       "strength": "MUST",
@@ -313,8 +313,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-014",
       "strength": "MUST",
@@ -377,8 +377,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-015",
       "strength": "MUST",
@@ -402,8 +402,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-016",
       "strength": "MUST",
@@ -420,8 +420,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-017",
       "strength": "MUST",
@@ -441,8 +441,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-018",
       "strength": "MUST",
@@ -472,8 +472,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-019",
       "strength": "MUST",
@@ -496,8 +496,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-020",
       "strength": "MUST",
@@ -519,8 +519,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-021",
       "strength": "MUST",
@@ -543,8 +543,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-022",
       "strength": "MUST",
@@ -577,8 +577,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-023",
       "strength": "MUST",
@@ -614,8 +614,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-024",
       "strength": "MUST",
@@ -639,8 +639,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-025",
       "strength": "MUST",
@@ -663,8 +663,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-026",
       "strength": "MUST",
@@ -686,8 +686,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-027",
       "strength": "MUST",
@@ -701,8 +701,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-028",
       "strength": "MUST",
@@ -716,8 +716,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-029",
       "strength": "MUST",
@@ -743,8 +743,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-030",
       "strength": "MUST",
@@ -766,8 +766,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-031",
       "strength": "MUST",
@@ -789,8 +789,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-032",
       "strength": "MUST",
@@ -822,8 +822,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-033",
       "strength": "MUST",
@@ -849,8 +849,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-034",
       "strength": "MUST",
@@ -873,8 +873,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-035",
       "strength": "MUST",
@@ -888,8 +888,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-036",
       "strength": "MUST",
@@ -915,8 +915,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-037",
       "strength": "MUST",
@@ -942,8 +942,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-038",
       "strength": "MUST",
@@ -966,8 +966,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-039",
       "strength": "MUST",
@@ -990,8 +990,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-040",
       "strength": "MUST",
@@ -1023,8 +1023,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-041",
       "strength": "MUST",
@@ -1041,8 +1041,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-042",
       "strength": "MUST",
@@ -1104,8 +1104,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-043",
       "strength": "MUST",
@@ -1147,8 +1147,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-044",
       "strength": "MUST",
@@ -1171,8 +1171,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-045",
       "strength": "MUST",
@@ -1185,8 +1185,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-046",
       "strength": "MUST",
@@ -1206,8 +1206,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-VERIFIER",
       "caseId": "L2-VER-047",
       "strength": "MUST",
@@ -1259,8 +1259,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-001",
       "strength": "MUST",
@@ -1284,8 +1284,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-002",
       "strength": "MUST",
@@ -1305,8 +1305,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-003",
       "strength": "MUST",
@@ -1331,8 +1331,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-004",
       "strength": "MUST",
@@ -1351,8 +1351,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-005",
       "strength": "MUST",
@@ -1376,8 +1376,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-006",
       "strength": "MUST",
@@ -1391,8 +1391,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-007",
       "strength": "MUST",
@@ -1410,8 +1410,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-008",
       "strength": "MUST",
@@ -1430,8 +1430,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-009",
       "strength": "MUST",
@@ -1448,8 +1448,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-010",
       "strength": "MUST",
@@ -1465,8 +1465,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-011",
       "strength": "MUST",
@@ -1483,8 +1483,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-012",
       "strength": "MUST",
@@ -1507,8 +1507,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-013",
       "strength": "MUST",
@@ -1527,8 +1527,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-014",
       "strength": "MUST",
@@ -1554,8 +1554,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-015",
       "strength": "MUST",
@@ -1570,8 +1570,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-016",
       "strength": "MUST",
@@ -1596,8 +1596,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-017",
       "strength": "MUST",
@@ -1626,8 +1626,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-018",
       "strength": "MUST",
@@ -1645,8 +1645,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-019",
       "strength": "MUST",
@@ -1662,8 +1662,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-020",
       "strength": "MUST",
@@ -1690,8 +1690,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-021",
       "strength": "MUST",
@@ -1707,8 +1707,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-022",
       "strength": "MUST",
@@ -1730,8 +1730,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-023",
       "strength": "MUST",
@@ -1750,8 +1750,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-AUTHORITY",
       "caseId": "L2-AUT-024",
       "strength": "MUST",
@@ -1802,8 +1802,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-001",
       "strength": "MUST",
@@ -1819,8 +1819,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-002",
       "strength": "MUST",
@@ -1836,8 +1836,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-003",
       "strength": "MUST",
@@ -1881,8 +1881,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-004",
       "strength": "MUST",
@@ -1920,8 +1920,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-005",
       "strength": "MUST",
@@ -1937,8 +1937,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-006",
       "strength": "MUST",
@@ -1954,8 +1954,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-007",
       "strength": "MUST",
@@ -1971,8 +1971,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-008",
       "strength": "MUST",
@@ -2029,8 +2029,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-009",
       "strength": "MUST baseline, SHOULD practice",
@@ -2057,8 +2057,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-010",
       "strength": "MUST",
@@ -2073,8 +2073,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-011",
       "strength": "MUST",
@@ -2088,8 +2088,8 @@
     },
     {
       "catalogVersion": "0.1-draft",
-      "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "profile": "testbed-in-process",
+      "resolverCommit": "not-applicable",
       "target": "L2-PRODUCER",
       "caseId": "L2-PRO-012",
       "strength": "MUST when offered, optional to baseline",
@@ -2103,7 +2103,7 @@
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-001",
       "strength": "MUST",
@@ -2124,7 +2124,7 @@
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-002",
       "strength": "MUST",
@@ -2138,20 +2138,21 @@
           4
         ],
         "recordCount": 5,
+        "gapStatus": 500,
         "checks": {
           "material-200-records-array": true,
           "records-0-to-G-verbatim-ascending": true,
           "body-framing-unsigned": true,
           "suspended-404": true,
           "retired-410": true,
-          "gap-chain-not-served-404": true
+          "gap-chain-not-served-internal-failure": true
         }
       }
     },
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-003",
       "strength": "MUST",
@@ -2164,14 +2165,14 @@
           "put-material-405-with-allow": true,
           "post-statement-405": true,
           "anonymous-get-works": true,
-          "binding-unchanged-after-mutation-attempts": true
+          "statement-unchanged-after-unsupported-methods": true
         }
       }
     },
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-004",
       "strength": "MUST",
@@ -2180,9 +2181,10 @@
         "pStatement": {
           "status": 400,
           "headers": {
+            "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Tue, 17 Nov 2026 06:55:29 GMT",
+            "date": "Thu, 03 Dec 2026 03:29:12 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2191,9 +2193,10 @@
         "l1": {
           "status": 400,
           "headers": {
+            "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Tue, 17 Nov 2026 06:55:29 GMT",
+            "date": "Thu, 03 Dec 2026 03:29:12 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2202,9 +2205,10 @@
         "l3": {
           "status": 400,
           "headers": {
+            "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Tue, 17 Nov 2026 06:55:29 GMT",
+            "date": "Thu, 03 Dec 2026 03:29:12 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2212,8 +2216,8 @@
         },
         "checks": {
           "p-with-l2-400-before-lookup": true,
-          "l1-not-treated-as-l2": true,
-          "l3-fail-closed-400": true,
+          "unsupported-l1-fails-closed": true,
+          "unsupported-l3-fails-closed": true,
           "l2-defined-semantics-200": true,
           "material-rejects-p-400": true,
           "no-client-submitted-signing-targets": true
@@ -2223,7 +2227,7 @@
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-005",
       "strength": "MUST",
@@ -2231,20 +2235,39 @@
       "observation": {
         "cache": "public, max-age=2800",
         "remaining": 2800,
-        "immediateCache": "no-store",
-        "cachedThenRevoked": {
-          "result": "PASS",
-          "observation": {
-            "expected": "REVOKED",
-            "observed": "REVOKED",
-            "phase": 9
+        "errorResponses": [
+          {
+            "status": 400,
+            "cacheControl": "no-store"
           },
-          "detail": "signing key revoked at Record generation 5"
+          {
+            "status": 404,
+            "cacheControl": "no-store"
+          },
+          {
+            "status": 405,
+            "cacheControl": "no-store"
+          },
+          {
+            "status": 500,
+            "cacheControl": "no-store"
+          },
+          {
+            "status": 400,
+            "cacheControl": "no-store"
+          }
+        ],
+        "verifierFixture": {
+          "source": "testbed-in-process",
+          "result": "PASS"
         },
+        "untestedHere": [
+          "immediate-freshness issuer profile",
+          "explicit infrastructure 503 fault"
+        ],
         "checks": {
           "cache-bounded-by-remaining-validity": true,
-          "immediate-freshness-profile-recorded": true,
-          "error-responses-do-not-enable-positive-reuse": true,
+          "error-statuses-observed": true,
           "cache-reusability-is-not-revocation-detection": true
         }
       }
@@ -2252,7 +2275,7 @@
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-006",
       "strength": "SHOULD",
@@ -2267,7 +2290,7 @@
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-007",
       "strength": "MUST",
@@ -2275,8 +2298,11 @@
       "observation": {
         "statementStatus": 200,
         "pRejectedStatus": 400,
+        "untestedHere": [
+          "deployment log retention and minimization"
+        ],
         "checks": {
-          "anchor-uuids-are-the-loggable-metadata": true,
+          "statement-lookup-by-anchor-uuid": true,
           "no-cookies-credentials-required": true,
           "p-not-expanded-beyond-core": true,
           "l-values-never-expanded-into-other-levels": true
@@ -2286,20 +2312,24 @@
     {
       "catalogVersion": "0.1-draft",
       "profile": "stub-offline",
-      "resolverCommit": "4b08eead4bcc23374044bb60340bb915102a29db",
+      "resolverCommit": "not-applicable",
       "target": "L2-SERVER",
       "caseId": "L2-SRV-008",
       "strength": "MUST",
       "result": "PASS",
       "observation": {
-        "adminStatus": 400,
+        "deviceAdminPathStatus": 400,
+        "untestedHere": [
+          "outbound-call trace",
+          "administrative authentication policy"
+        ],
         "checks": {
-          "no-ar-xml-fetch-parse-validate": true,
-          "no-management-ui-device-capability-endpoints": true,
+          "returns-the-signed-statement-unchanged": true,
+          "no-success-on-probed-device-admin-path": true,
           "no-public-mutations": true,
           "additive-optional-surface": true,
-          "core-conformance-valid-without-l2": true,
-          "admin-auth-required-not-public": true
+          "core-location-unchanged": true,
+          "anonymous-statement-available": true
         }
       }
     }
