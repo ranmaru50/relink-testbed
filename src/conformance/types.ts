@@ -7,7 +7,8 @@ export const CONFORMANCE_RESULT_CLASSES = [
   "FAIL",
   "PASS-WITH-DEVIATION",
   "NOT-APPLICABLE",
-  "UNSUPPORTED-OPTIONAL"
+  "UNSUPPORTED-OPTIONAL",
+  "NOT-EVALUATED"
 ] as const;
 
 export type ConformanceResultClass = typeof CONFORMANCE_RESULT_CLASSES[number];
@@ -20,7 +21,11 @@ export type ConformanceTarget =
   | "MANIFEST-CONSUMER"
   | "INTEGRITY-CONSUMER"
   | "LIFECYCLE-ADMIN"
-  | "REFERENCE-RESOLVER";
+  | "REFERENCE-RESOLVER"
+  | "L2-SERVER"
+  | "L2-PRODUCER"
+  | "L2-VERIFIER"
+  | "L2-AUTHORITY";
 
 export type NormativeStrength = "MUST" | "SHOULD" | "MAY";
 
@@ -83,4 +88,5 @@ export interface ConformanceReport {
 
 export interface FetchHttpClientOptions {
   readonly fetcher?: typeof fetch;
+  readonly strictUtf8?: boolean;
 }
