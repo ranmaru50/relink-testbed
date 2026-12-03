@@ -80,3 +80,11 @@ before claiming full server conformance.
 The CLI always writes the report once the suite starts. Exit `1` signals a failed
 observed check; live exit `2` signals unverified requirements with no observed
 failures. A default offline run can exit `0` with disclosed coverage gaps.
+
+## GitHub Actions evidence
+
+The Resolver L2 container evidence workflow builds the pinned Resolver image on an
+isolated runner and serves the pinned fixture over loopback HTTPS. Its private test
+certificate is trusted only by the test client. The artifact contains the raw
+Testbed report; a green evidence workflow with NOT-EVALUATED rows does not mean
+full conformance. No public Resolver, production keys, or device operations are used.

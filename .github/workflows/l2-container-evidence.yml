@@ -1,0 +1,51 @@
+name: Resolver L2 container evidence
+
+on:
+  push:
+    branches: [main, feature/l2-container-evidence]
+    paths:
+      - ".github/workflows/l2-container-evidence.yml"
+      - "scripts/run-l2-container-evidence.sh"
+      - "scripts/seed-l2-acceptance.php"
+      - "src/conformance/**"
+      - "fixtures/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RELINK_RESOLVER_COMMIT: "26b05a9162f72f99c585b4e67050098d4ba3bf5e"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ranmaru50/relink-resolver
+          ref: 26b05a9162f72f99c585b4e67050098d4ba3bf5e
+          path: .acceptance-resolver
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run Testbed against isolated Apache/PHP Resolver
+        run: bash scripts/run-l2-container-evidence.sh .acceptance-resolver
+      - name: Upload the observation report (not a certification)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resolver-l2-container-evidence
+          path: reports/l2-container-evidence/container.json
+          if-no-files-found: warn
