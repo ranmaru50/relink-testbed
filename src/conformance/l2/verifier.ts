@@ -21,7 +21,7 @@ export interface VerifierState {
 
 export interface StatementLedger {
   epochMax: Map<string, number>;
-  epochPayloads: Map<string, Set<string>>;
+  epochPayloads: Map<string, Map<number, string>>;
 }
 
 export function createStatementLedger(anchor: TrustAnchorBinding): StatementLedger {
@@ -38,8 +38,8 @@ export function commitVerifiedStatement(ledger: StatementLedger, payload: Statem
   if (generation > currentMax) {
     ledger.epochMax.set(epoch, generation);
   }
-  const payloads = ledger.epochPayloads.get(epoch) ?? new Set<string>();
-  payloads.add(payloadWireText);
+  const payloads = ledger.epochPayloads.get(epoch) ?? new Map<number, string>();
+  if (!payloads.has(generation)) payloads.set(generation, payloadWireText);
   ledger.epochPayloads.set(epoch, payloads);
 }
 
@@ -166,7 +166,7 @@ export function verifyStatement(input: VerifyStatementInput): VerifierOutcome {
   if (snapshotSigner === undefined) {
     return { verdict: "UNVERIFIED", phase: 6, detail: "snapshot does not cover the signing key" };
   }
-  const acceptedEpoch = chain.acceptedEpoch;
+  const acceptedEpoch = snapshot.payload["epochId"] as string;
 
   // Phase 8: signature verification over the canonical payload bytes.
   if (payload["algorithm"] !== snapshotSigner.algorithm) {
@@ -178,22 +178,24 @@ export function verifyStatement(input: VerifyStatementInput): VerifierOutcome {
 
   // Phase 9: key state, evaluated only when the statement epoch is the accepted epoch.
   if (payload["epochId"] === acceptedEpoch) {
-    if (payload["entityId"] !== state.anchor.entityId) {
-      return { verdict: "UNKNOWN_AUTHORITY", phase: 9, detail: "entityId does not match the Trust Anchor Binding" };
-    }
     const issuedAt = payload["issuedAt"] as number;
-    if (issuedAt < snapshotSigner.validFrom || issuedAt > snapshotSigner.validUntil) {
-      return { verdict: "UNVERIFIED", phase: 9, detail: "statement issuedAt is outside the signing key validity window" };
+    if (snapshotSigner.status === "compromised") {
+      return { verdict: "REVOKED", phase: 9, detail: "signing key is compromised" };
+    }
+    if (snapshotSigner.status === "revoked") {
+      const revocation = prefix.find(record => record.payload["recordGeneration"] === snapshotSigner.revokedFrom);
+      if (revocation !== undefined && issuedAt >= (revocation.payload["issuedAt"] as number)) {
+        return { verdict: "REVOKED", phase: 9, detail: "signing key revoked at Record generation " + String(snapshotSigner.revokedFrom) };
+      }
     }
     if (snapshotSigner.status === "retired") {
       return { verdict: "UNVERIFIED", phase: 9, detail: "signing key is retired" };
     }
-    if (snapshotSigner.status === "revoked" || snapshotSigner.status === "compromised") {
-      const revocation = chain.accepted.find(record => record.payload["recordGeneration"] === snapshotSigner.revokedFrom);
-      if (revocation !== undefined && issuedAt >= (revocation.payload["issuedAt"] as number)) {
-        return { verdict: "REVOKED", phase: 9, detail: `signing key revoked at Record generation ${String(snapshotSigner.revokedFrom)}` };
-      }
-      // Statement issued before the revocation Record: §11.3 anti-rollback applies in phase 10.
+    if (issuedAt < snapshotSigner.validFrom || issuedAt > snapshotSigner.validUntil) {
+      return { verdict: "UNVERIFIED", phase: 9, detail: "statement issuedAt is outside the signing key validity window" };
+    }
+    if (payload["entityId"] !== state.anchor.entityId) {
+      return { verdict: "UNKNOWN_AUTHORITY", phase: 9, detail: "entityId does not match the Trust Anchor Binding" };
     }
   }
 
@@ -217,8 +219,7 @@ export function verifyStatement(input: VerifyStatementInput): VerifierOutcome {
     return { verdict: "STALE", phase: 10, detail: "statement generation is below the accepted statement maximum" };
   }
   if (generation === epochMax) {
-    const acceptedPayloads = ledger.epochPayloads.get(epoch) ?? new Set<string>();
-    if (!acceptedPayloads.has(payloadWireText)) {
+    if (ledger.epochPayloads.get(epoch)?.get(generation) !== payloadWireText) {
       return { verdict: "CONFLICT", phase: 10, detail: "same statement generation with a different payload (equivocation)" };
     }
     // Byte-identical replay at the accepted maximum: no penalty, keep evaluating.

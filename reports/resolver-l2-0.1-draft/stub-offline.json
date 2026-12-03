@@ -2,7 +2,7 @@
   "catalogVersion": "0.1-draft",
   "profile": "stub-offline",
   "resolverCommit": "not-applicable",
-  "generatedAt": "2026-12-03T03:29:12.067Z",
+  "generatedAt": "2026-12-03T04:20:09.855Z",
   "results": [
     {
       "catalogVersion": "0.1-draft",
@@ -863,7 +863,7 @@
             "observed": "UNVERIFIED",
             "phase": 9
           },
-          "detail": "statement issuedAt is outside the signing key validity window"
+          "detail": "signing key is retired"
         },
         "checks": {
           "retired-key-in-accepted-epoch-unverified": true,
@@ -2112,12 +2112,20 @@
         "statementStatus": 200,
         "coreStatus": 303,
         "checks": {
-          "statement-surface-200-verbatim": true,
+          "active-200": true,
           "core-303-additive": true,
           "suspended-404": true,
           "retired-410": true,
-          "unknown-anchor-404": true,
-          "malformed-uuid-400": true
+          "unknown-404": true,
+          "malformed-400": true,
+          "method-405": true,
+          "no-suspended-retired-served": true,
+          "method-rejected-before-lookup": true
+        },
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
       }
     },
@@ -2140,12 +2148,17 @@
         "recordCount": 5,
         "gapStatus": 500,
         "checks": {
-          "material-200-records-array": true,
+          "material-200-strict-unsigned-records-array": true,
           "records-0-to-G-verbatim-ascending": true,
-          "body-framing-unsigned": true,
+          "chain-signatures-and-embedded-transfer-verified": true,
           "suspended-404": true,
           "retired-410": true,
           "gap-chain-not-served-internal-failure": true
+        },
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
       }
     },
@@ -2156,18 +2169,68 @@
       "target": "L2-SERVER",
       "caseId": "L2-SRV-003",
       "strength": "MUST",
-      "result": "PASS",
+      "result": "NOT-EVALUATED",
       "observation": {
-        "putStatementStatus": 405,
-        "postStatus": 405,
+        "attempts": [
+          {
+            "path": "/relink/550e8400-e29b-41d4-a716-446655440000?l=2",
+            "method": "PUT",
+            "status": 405,
+            "allow": "GET",
+            "lookup": false
+          },
+          {
+            "path": "/relink/550e8400-e29b-41d4-a716-446655440000?l=2",
+            "method": "PATCH",
+            "status": 405,
+            "allow": "GET",
+            "lookup": false
+          },
+          {
+            "path": "/relink/550e8400-e29b-41d4-a716-446655440000?l=2",
+            "method": "POST",
+            "status": 405,
+            "allow": "GET",
+            "lookup": false
+          },
+          {
+            "path": "/relink/550e8400-e29b-41d4-a716-446655440000/authority",
+            "method": "PUT",
+            "status": 405,
+            "allow": "GET",
+            "lookup": false
+          },
+          {
+            "path": "/relink/550e8400-e29b-41d4-a716-446655440000/authority",
+            "method": "PATCH",
+            "status": 405,
+            "allow": "GET",
+            "lookup": false
+          },
+          {
+            "path": "/relink/550e8400-e29b-41d4-a716-446655440000/authority",
+            "method": "POST",
+            "status": 405,
+            "allow": "GET",
+            "lookup": false
+          }
+        ],
         "checks": {
-          "put-statement-405-with-allow": true,
-          "put-material-405-with-allow": true,
-          "post-statement-405": true,
-          "anonymous-get-works": true,
-          "statement-unchanged-after-unsupported-methods": true
+          "unsupported-methods-405-with-allow": true,
+          "anonymous-gets-work": true,
+          "public-statement-and-records-unchanged": true,
+          "mutations-rejected-before-lookup": true
+        },
+        "notEvaluated": [
+          "internal binding, Record, key, epoch, floor and revocation state before and after requests"
+        ],
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
-      }
+      },
+      "detail": "Observed checks passed; full case lacks the listed evidence"
     },
     {
       "catalogVersion": "0.1-draft",
@@ -2184,7 +2247,7 @@
             "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Thu, 03 Dec 2026 03:29:12 GMT",
+            "date": "Thu, 03 Dec 2026 04:20:09 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2196,7 +2259,7 @@
             "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Thu, 03 Dec 2026 03:29:12 GMT",
+            "date": "Thu, 03 Dec 2026 04:20:09 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
@@ -2208,19 +2271,25 @@
             "cache-control": "no-store",
             "connection": "keep-alive",
             "content-type": "application/json",
-            "date": "Thu, 03 Dec 2026 03:29:12 GMT",
+            "date": "Thu, 03 Dec 2026 04:20:09 GMT",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "body": "{\"error\":\"unsupported l parameter\"}"
         },
         "checks": {
-          "p-with-l2-400-before-lookup": true,
+          "p-with-l2-400": true,
+          "p-rejected-before-registration-lookup": true,
           "unsupported-l1-fails-closed": true,
           "unsupported-l3-fails-closed": true,
           "l2-defined-semantics-200": true,
           "material-rejects-p-400": true,
           "no-client-submitted-signing-targets": true
+        },
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
       }
     },
@@ -2235,6 +2304,10 @@
       "observation": {
         "cache": "public, max-age=2800",
         "remaining": 2800,
+        "issuerProfile": "baseline",
+        "deploymentBound": 2800,
+        "evaluationTime": 1769998400,
+        "responseDate": "Thu, 03 Dec 2026 04:20:09 GMT",
         "errorResponses": [
           {
             "status": 400,
@@ -2255,20 +2328,24 @@
           {
             "status": 400,
             "cacheControl": "no-store"
+          },
+          {
+            "status": 503,
+            "cacheControl": "no-store"
           }
         ],
-        "verifierFixture": {
-          "source": "testbed-in-process",
-          "result": "PASS"
-        },
-        "untestedHere": [
-          "immediate-freshness issuer profile",
-          "explicit infrastructure 503 fault"
+        "untestedScenarios": [
+          "separate issuer profile requiring immediate freshness"
         ],
+        "shouldDeviations": [],
         "checks": {
-          "cache-bounded-by-remaining-validity": true,
-          "error-statuses-observed": true,
-          "cache-reusability-is-not-revocation-detection": true
+          "200-bounded-policy": true,
+          "error-statuses-observed": true
+        },
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
       }
     },
@@ -2281,11 +2358,14 @@
       "strength": "SHOULD",
       "result": "PASS",
       "observation": {
-        "Referrer-Policy": "no-referrer",
         "onStatement": "no-referrer",
-        "onMaterial": "no-referrer"
-      },
-      "detail": "SHOULD honored by the tested server"
+        "onMaterial": "no-referrer",
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
+        }
+      }
     },
     {
       "catalogVersion": "0.1-draft",
@@ -2294,20 +2374,26 @@
       "target": "L2-SERVER",
       "caseId": "L2-SRV-007",
       "strength": "MUST",
-      "result": "PASS",
+      "result": "NOT-EVALUATED",
       "observation": {
         "statementStatus": 200,
         "pRejectedStatus": 400,
-        "untestedHere": [
-          "deployment log retention and minimization"
-        ],
         "checks": {
           "statement-lookup-by-anchor-uuid": true,
-          "no-cookies-credentials-required": true,
+          "no-cookies-required-on-tested-paths": true,
           "p-not-expanded-beyond-core": true,
           "l-values-never-expanded-into-other-levels": true
+        },
+        "notEvaluated": [
+          "deployment logging policy and log minimization"
+        ],
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
-      }
+      },
+      "detail": "Observed checks passed; full case lacks the listed evidence"
     },
     {
       "catalogVersion": "0.1-draft",
@@ -2316,22 +2402,30 @@
       "target": "L2-SERVER",
       "caseId": "L2-SRV-008",
       "strength": "MUST",
-      "result": "PASS",
+      "result": "NOT-EVALUATED",
       "observation": {
-        "deviceAdminPathStatus": 400,
-        "untestedHere": [
-          "outbound-call trace",
-          "administrative authentication policy"
-        ],
+        "coreStatus": 303,
+        "materialStatus": 200,
         "checks": {
           "returns-the-signed-statement-unchanged": true,
-          "no-success-on-probed-device-admin-path": true,
-          "no-public-mutations": true,
+          "no-public-mutation-on-probed-path": true,
           "additive-optional-surface": true,
           "core-location-unchanged": true,
-          "anonymous-statement-available": true
+          "unsupported-level-does-not-downgrade": true
+        },
+        "notEvaluated": [
+          "AR-XML fetch, parse and validation trace",
+          "device, management and capability call trace",
+          "administrative authentication and policy separation",
+          "full Core conformance with L2 disabled"
+        ],
+        "fixture": {
+          "mode": "pinned-t",
+          "evaluationTime": 1769998400,
+          "cacheBound": null
         }
-      }
+      },
+      "detail": "Observed checks passed; full case lacks the listed evidence"
     }
   ]
 }

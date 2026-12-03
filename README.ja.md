@@ -122,7 +122,16 @@ Verifier は §15.2 の phase 1〜11 を実装しています: wire の canonica
 pnpm tsx src/conformance/l2/run.ts
 ```
 
-`reports/resolver-l2-0.1-draft/<profile>.json` に書き出します。deployment URL が設定されていない場合、runner は offline の stub Resolver サーバー（`node:http`、ephemeral port、明示的な fixture registry、クリーンに close）を L2-SRV case に使います。L2-SRV handler を実 deployment へ向けるには、環境変数 `RELINK_NATIVE_URL`（profile `native`）と `RELINK_CONTAINER_URL`（profile `container`）のどちらか一方、および `RELINK_RESOLVER_COMMIT`（検証対象の完全なSHA）を設定します。公開の稼働DBではなく、固定評価時刻を使う隔離fixture環境を用意します。実環境に送信するのは L2-SERVER の8件のみで、残る83件は `testbed-in-process` と表示され、実環境の判定に含まれません。キャッシュのケースは実測した通常応答を記録し、即時鮮度を要求する発行者プロファイルと503障害の注入は未検証として明記します。ケースがFAILならCLIは非ゼロで終了します。
+`reports/resolver-l2-0.1-draft/<profile>.json` に出力します。URL 未指定ならローカルのスタブを使います。
+実機では `RELINK_NATIVE_URL` または `RELINK_CONTAINER_URL` のどちらか一方、Resolver の完全な SHA を
+`RELINK_RESOLVER_COMMIT`、固定フィクスチャを `RELINK_L2_FIXTURE_MODE=pinned-t`、実環境のキャッシュ上限（秒）を
+`RELINK_L2_CACHE_BOUND` に指定します。公開環境には向けず、ループバックに隔離したインスタンスを使います。
+[フィクスチャ投入と固定時計の再現手順](docs/l2-pinned-http-fixture.md)を参照してください。
+
+実機の判定対象は L2-SERVER の8件だけです。残り83件は `testbed-in-process` として分けます。
+未観測の必須項目が残るケースは `NOT-EVALUATED` とし、観測した判定と不足する証拠を記録します。
+通常の発行者プロファイルとは別に、即時鮮度を要求するプロファイルや障害による `503` の検証が必要です。
+観測した要件に違反すると終了コード `1`、実機で未評価のみが残る場合は `2` になります。
 
 `pnpm test` は `tests/conformance/` 配下の L2 vitest スイートを実行します: fixtures 自己整合性、L2-VER、L2-AUT、L2-PRO、L2-SRV、そして coverage test（91 の catalog case id すべてが id を名前に含む test title でカバーされ、coverage map に unknown id がないことを検証）。Coverage map は `tests/conformance/l2-coverage.ts` です。
 

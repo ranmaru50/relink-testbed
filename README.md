@@ -134,15 +134,16 @@ Run the suite:
 pnpm tsx src/conformance/l2/run.ts
 ```
 
-It writes `reports/resolver-l2-0.1-draft/<profile>.json`. With no deployment URL configured, the runner uses the
-offline stub Resolver server (`node:http`, ephemeral port, explicit fixture registry, closed cleanly) for the
-L2-SRV cases. To point the L2-SRV handlers at a real deployment, set exactly one of `RELINK_NATIVE_URL` (profile `native`) or
-`RELINK_CONTAINER_URL` (profile `container`), plus `RELINK_RESOLVER_COMMIT` (the full tested SHA).
-Use an isolated fixture deployment at the pinned evaluation time, not a public production database.
-Only the eight L2-SERVER cases contact that deployment. The other 83 rows are explicitly labeled
-`testbed-in-process` and are not deployment verdicts. The cache case reports the actual baseline HTTP
-responses and lists the immediate-freshness issuer profile and explicit 503 fault as not tested there.
-The CLI exits nonzero when a recorded case fails.
+It writes `reports/resolver-l2-0.1-draft/<profile>.json`. With no URL configured the runner uses a local stub.
+Live runs require exactly one of `RELINK_NATIVE_URL` or `RELINK_CONTAINER_URL`, `RELINK_RESOLVER_COMMIT`
+(full tested SHA), `RELINK_L2_FIXTURE_MODE=pinned-t`, and `RELINK_L2_CACHE_BOUND` (configured seconds).
+Use an isolated loopback deployment, not a public database; see the
+[pinned HTTP fixture setup](docs/l2-pinned-http-fixture.md) for seeding and process-local clock instructions.
+
+Only the eight L2-SERVER cases contact the deployment. The other 83 are `testbed-in-process`.
+`NOT-EVALUATED` distinguishes an unverified mandatory condition from a pass or an observed violation.
+Immediate-freshness issuer profiles and explicit storage-outage `503` coverage are separate from baseline HTTP.
+Exit `1` means observed failure; live exit `2` means incomplete evidence without an observed failure.
 
 `pnpm test` runs the L2 vitest suites under `tests/conformance/`: fixtures self-consistency, L2-VER, L2-AUT,
 L2-PRO, L2-SRV, and the coverage test, which asserts that every one of the 91 catalog case ids is covered by a

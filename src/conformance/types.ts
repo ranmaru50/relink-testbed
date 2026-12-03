@@ -7,7 +7,8 @@ export const CONFORMANCE_RESULT_CLASSES = [
   "FAIL",
   "PASS-WITH-DEVIATION",
   "NOT-APPLICABLE",
-  "UNSUPPORTED-OPTIONAL"
+  "UNSUPPORTED-OPTIONAL",
+  "NOT-EVALUATED"
 ] as const;
 
 export type ConformanceResultClass = typeof CONFORMANCE_RESULT_CLASSES[number];
@@ -87,4 +88,5 @@ export interface ConformanceReport {
 
 export interface FetchHttpClientOptions {
   readonly fetcher?: typeof fetch;
+  readonly strictUtf8?: boolean;
 }

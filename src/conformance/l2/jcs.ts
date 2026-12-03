@@ -15,11 +15,14 @@ function escapeJsonString(value: string): string {
   let out = '"';
   for (const char of value) {
     const code = char.charCodeAt(0);
+    if (char.length === 1 && code >= 0xd800 && code <= 0xdfff) {
+      throw new Error("jcs: unpaired Unicode surrogate");
+    }
     const direct = MINIMAL_ESCAPES[char];
     if (direct !== undefined) {
       out += direct;
     } else if (code < 0x20) {
-      out += `\\u${code.toString(16).padStart(4, "0").toUpperCase()}`;
+      out += `\\u${code.toString(16).padStart(4, "0")}`;
     } else {
       // U+2028, U+2029, U+007F and every other code point stay raw in the L2 0.1
       // signing target, matching the pinned canonical vectors byte-for-byte.

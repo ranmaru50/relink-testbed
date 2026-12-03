@@ -11,6 +11,8 @@ export type JsonValue = null | boolean | number | string | JsonValue[] | { [key:
 export interface JsonNode {
   raw: string;
   value: JsonValue;
+  members?: ParsedMember[];
+  items?: JsonNode[];
 }
 
 export class WireError extends Error {
@@ -56,11 +58,11 @@ class StrictParser {
     const char = this.text[this.pos];
     if (char === "{") {
       const members = this.parseObjectBody();
-      return { raw: this.text.slice(start, this.pos), value: membersToObject(members) };
+      return { raw: this.text.slice(start, this.pos), value: membersToObject(members), members };
     }
     if (char === "[") {
       const items = this.parseArrayBody();
-      return { raw: this.text.slice(start, this.pos), value: items.map(item => item.value) };
+      return { raw: this.text.slice(start, this.pos), value: items.map(item => item.value), items };
     }
     if (char === '"') {
       const value = this.parseStringLiteral();
@@ -90,6 +92,12 @@ class StrictParser {
       const char = this.text[this.pos] ?? "";
       if (char === '"') {
         this.pos += 1;
+        for (const scalar of out) {
+          const unit = scalar.charCodeAt(0);
+          if (scalar.length === 1 && unit >= 0xd800 && unit <= 0xdfff) {
+            throw new WireError("unpaired-unicode-surrogate");
+          }
+        }
         return out;
       }
       if (char === "\\") {
@@ -135,7 +143,7 @@ class StrictParser {
   }
 
   private parseNumberLiteral(): number {
-    const match = /^(?:0|-?[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(this.text.slice(this.pos));
+    const match = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(this.text.slice(this.pos));
     if (match === null || match[0] === "") {
       throw new WireError("malformed-number");
     }
@@ -214,7 +222,7 @@ class StrictParser {
 }
 
 function membersToObject(members: ParsedMember[]): { [key: string]: JsonValue } {
-  const out: { [key: string]: JsonValue } = {};
+  const out: { [key: string]: JsonValue } = Object.create(null);
   for (const member of members) {
     out[member.name] = member.value.value;
   }
@@ -238,97 +246,34 @@ export interface WireEnvelope {
  * anywhere in the raw text fail the parse.
  */
 export function parseWireEnvelope(wireText: string): WireEnvelope {
-  const trimmed = wireText.trim();
-  if (!trimmed.startsWith('{"payload":')) {
-    throw new WireError("envelope-members-not-payload-signature");
-  }
-  const payloadRaw = findPayloadMemberRaw(trimmed);
-  const payloadNode = StrictParser.parse(payloadRaw);
-  if (payloadNode.value === null || typeof payloadNode.value !== "object" || Array.isArray(payloadNode.value)) {
-    throw new WireError("payload-not-object");
-  }
-  const payloadCanonical = jcsCanonicalize(payloadNode.value);
-  if (payloadCanonical !== payloadRaw) {
-    throw new WireError("payload-not-jcs-canonical");
-  }
-  const signatureRaw = trimmed.slice('{"payload":'.length + payloadRaw.length);
-  if (!signatureRaw.startsWith(',"signature":')) {
-    throw new WireError("envelope-members-not-payload-signature");
-  }
-  const signatureLiteral = signatureRaw.slice(',"signature":'.length);
-  if (!signatureLiteral.endsWith("}")) {
-    throw new WireError("envelope-members-not-payload-signature");
-  }
-  const signatureNode = StrictParser.parse(signatureLiteral.slice(0, signatureLiteral.length - 1));
-  if (typeof signatureNode.value !== "string") {
-    throw new WireError("signature-not-string");
-  }
-  if (JSON.stringify(signatureNode.value) !== signatureNode.raw) {
-    throw new WireError("signature-not-canonical");
-  }
-  const signature = signatureNode.value;
-  if (signature.length !== 86 || !isBase64urlNoPadding(signature)) {
-    throw new WireError("signature-not-base64url-86");
-  }
+  const root = StrictParser.parse(wireText);
+  const members = root.members;
+  const payload = members?.find(member => member.name === "payload")?.value;
+  if (payload?.members === undefined) throw new WireError("payload-not-object");
+  if (jcsCanonicalize(payload.value) !== payload.raw) throw new WireError("payload-not-jcs-canonical");
+  const signature = members?.find(member => member.name === "signature")?.value.value;
+  if (typeof signature !== "string") throw new WireError("signature-not-string");
+  if (!isBase64urlNoPadding(signature)) throw new WireError("signature-not-base64url");
   return {
-    memberNames: ["payload", "signature"],
-    payload: payloadNode.value as { [key: string]: JsonValue },
-    payloadWireText: payloadRaw,
+    memberNames: members?.map(member => member.name) ?? [],
+    payload: payload.value as { [key: string]: JsonValue },
+    payloadWireText: payload.raw,
     signature,
-    trimmedWire: trimmed
+    trimmedWire: root.raw
   };
 }
 
-function findPayloadMemberRaw(trimmed: string): string {
-  const prefix = '{"payload":';
-  const start = trimmed.indexOf(prefix);
-  if (start !== 0) {
-    throw new WireError("payload-member-position");
+/** Read the unsigned authority wrapper without rewriting any signed Record bytes. */
+export function parseAuthorityRecordWires(wireText: string): string[] {
+  const members = StrictParser.parse(wireText).members;
+  const records = members?.[0];
+  if (members?.length !== 1 || records?.name !== "records" || records.value.items === undefined) {
+    throw new WireError("authority-records-array-required");
   }
-  const valueStart = prefix.length;
-  let depth = 0;
-  let inString = false;
-  let escaping = false;
-  for (let index = valueStart; index < trimmed.length; index += 1) {
-    const char = trimmed[index] ?? "";
-    if (inString) {
-      if (escaping) {
-        escaping = false;
-        continue;
-      }
-      if (char === "\\") {
-        escaping = true;
-        continue;
-      }
-      if (char === '"') {
-        inString = false;
-      }
-      continue;
-    }
-    if (char === '"') {
-      inString = true;
-      continue;
-    }
-    if (char === "{" || char === "[") {
-      depth += 1;
-      continue;
-    }
-    if (char === "}" || char === "]") {
-      depth -= 1;
-      if (depth === 0) {
-        const rest = trimmed.slice(index + 1);
-        if (!rest.startsWith(',"signature":')) {
-          throw new WireError("payload-member-position");
-        }
-        return trimmed.slice(valueStart, index + 1);
-      }
-      continue;
-    }
-    if (char === ",") {
-      continue;
-    }
-  }
-  throw new WireError("payload-member-position");
+  return records.value.items.map(item => {
+    if (item.members === undefined) throw new WireError("authority-record-must-be-object");
+    return item.raw;
+  });
 }
 
 /** Build a canonical wire envelope from a canonical payload string and a signature. */
