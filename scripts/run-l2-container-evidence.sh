@@ -7,7 +7,8 @@ sha=$(git -C "$resolver" rev-parse HEAD)
 [[ "$sha" == "${RELINK_RESOLVER_COMMIT:?expected full Resolver commit required}" ]]
 unset RELINK_NATIVE_URL RELINK_CONTAINER_URL
 tmp=$(mktemp -d)
-name="relink-l2-evidence-${tmp##*.}"
+nonce="${tmp##*.}"
+name="relink-l2-evidence-${nonce,,}"
 base="$name-base"
 image="$name-fixture"
 volume="$name-db"
